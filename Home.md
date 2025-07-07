@@ -365,7 +365,7 @@ for _, followerID := range followers {
 }
 ````
 
-Si bien esta solución es funcional y sencilla, **no escala adecuadamente** en escenarios con usuarios que tienen una gran cantidad de seguidores, ya que la creación masiva de *goroutines* puede saturar los recursos del sistema y generar errores difíciles de rastrear.
+Si bien esta solución es funcional y sencilla, como alternativa más robusta y escalable, se propone utilizar una cola de mensajes para distribuir las tareas de invalidación. Esto permitiría desacoplar el proceso, controlar mejor el ritmo de ejecución y agregar mecanismos de reintento o monitoreo en caso de fallos, mejorando así la resiliencia y mantenibilidad del sistema..
 
 #### Mejora sugerida
 
